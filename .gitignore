@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vscode/
+.store-tokens.env
+.env
+.env.*
+*.vsix
+*.log

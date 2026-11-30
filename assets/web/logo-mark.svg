@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <rect width="1200" height="1200" fill="#0B3B2E"/>
+  
+  <!-- Outer Solid White Bastion Shield (occupies 78% width x 82% height) -->
+  <path d="M600 108 L1062 272 V584 C1062 846 872 1018 600 1094 C328 1018 138 846 138 584 V272 Z" fill="#FFFFFF"/>
+  <!-- Inner Bastion Pine Chamber (thick 116px solid white fortress wall) -->
+  <path d="M600 232 L946 355 V580 C946 778 806 910 600 974 C394 910 254 778 254 580 V355 Z" fill="#0B3B2E"/>
+  <!-- Bold Upward SFTP Deployment Arrow -->
+  <path d="M408 504 L600 312 L792 504" fill="none" stroke="#FFFFFF" stroke-width="116" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="600" y1="336" x2="600" y2="626" stroke="#FFFFFF" stroke-width="120" stroke-linecap="round"/>
+  <!-- Mortise Knockout Moat so the Safety Gate Deadbolt interlocks cleanly into the shield walls -->
+  <rect x="242" y="660" width="716" height="212" rx="58" fill="#0B3B2E"/>
+  <!-- Vivid Safety Gate Orange Deadbolt Bar (#FB923C) -->
+  <rect x="282" y="698" width="636" height="136" rx="34" fill="#FB923C"/>
+  <!-- Crisp Central Keyhole Slot inside Deadbolt -->
+  <rect x="556" y="734" width="88" height="64" rx="18" fill="#0B3B2E"/>
+
+</svg>

@@ -1,0 +1,6 @@
+Eclipse SFTP Safe Deploy
+Copyright (c) 2026 Andre Theo Lauret - Eclipse Technology (https://eclipse-technology.eu)
+
+Third-Party & Open Source Notices:
+- `.vscode/sftp.json` configuration conventions inspired by `liximomo/vscode-sftp` (Copyright (c) 2018-present liximomo, MIT License).
+- SSH2/SFTP transport powered by `ssh2` (Copyright Brian White, MIT License).

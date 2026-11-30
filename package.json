@@ -1,0 +1,246 @@
+{
+  "name": "sftp-safe-deploy",
+  "displayName": "SFTP Safe Deploy",
+  "description": "Fast, zero-telemetry SFTP/SSH workspace sync with offline Pro safety gates (Prod Safety Lock diff approval, SHA-256 pre-deploy snapshots & 1-click rollback, SSH Bastion/Jump Host, and AES-256-GCM team .sftp-vault).",
+  "version": "0.1.0",
+  "publisher": "eclipse-technology",
+  "author": {
+    "name": "Andre Theo Lauret - Eclipse Technology",
+    "email": "andre.lauret@eclipse-technology.eu",
+    "url": "https://eclipse-technology.eu"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eldertek/vscode-sftp-safe-deploy.git"
+  },
+  "homepage": "https://eclipse-technology.eu/espace-client/",
+  "bugs": {
+    "url": "https://github.com/eldertek/vscode-sftp-safe-deploy/issues",
+    "email": "andre.lauret@eclipse-technology.eu"
+  },
+  "qna": "https://github.com/eldertek/vscode-sftp-safe-deploy/issues",
+  "sponsor": {
+    "url": "https://github.com/sponsors/eldertek"
+  },
+  "galleryBanner": {
+    "color": "#0B3B2E",
+    "theme": "dark"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "sftp",
+    "ssh",
+    "deploy",
+    "sync",
+    "remote",
+    "bastion",
+    "jump-host",
+    "rollback",
+    "production-lock",
+    "vault"
+  ],
+  "icon": "resources/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:.vscode/sftp.json",
+    "workspaceContains:.sftp-vault"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "eclipseSftp",
+          "title": "SFTP Safe Deploy",
+          "icon": "resources/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "eclipseSftp": [
+        {
+          "id": "eclipseSftpExplorer",
+          "name": "Remote Targets"
+        },
+        {
+          "id": "eclipseSftpSnapshots",
+          "name": "Pre-Deploy Snapshots"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "eclipseSftp.initConfig",
+        "title": "Initialize .vscode/sftp.json Profile",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.switchProfile",
+        "title": "Switch Active Environment Profile",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.uploadFile",
+        "title": "Upload File (Safe Deploy)",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.uploadActiveFile",
+        "title": "Upload Active File",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.downloadFile",
+        "title": "Download File from Remote",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.diffWithRemote",
+        "title": "Diff Local File Against Remote",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.rollbackSnapshot",
+        "title": "Rollback Pre-Deployment Snapshot (Pro)",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.encryptVault",
+        "title": "Encrypt Team .sftp-vault (AES-256-GCM Pro)",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.unlockVault",
+        "title": "Unlock Team .sftp-vault into Session (Pro)",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.activateLicense",
+        "title": "Activate Offline Pro License (SFTP1.*)",
+        "category": "SFTP Safe Deploy"
+      },
+      {
+        "command": "eclipseSftp.licenseStatus",
+        "title": "Show Pro License Status",
+        "category": "SFTP Safe Deploy"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "eclipseSftp.uploadFile",
+          "group": "navigation@1"
+        },
+        {
+          "command": "eclipseSftp.downloadFile",
+          "group": "navigation@2"
+        },
+        {
+          "command": "eclipseSftp.diffWithRemote",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "eclipseSftp.uploadActiveFile",
+          "group": "1_modification@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "eclipseSftp.uploadActiveFile",
+        "key": "ctrl+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "eclipseSftp.diffWithRemote",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "SFTP Safe Deploy",
+      "properties": {
+        "eclipseSftp.licenseKey": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Offline Ed25519 Pro license token (SFTP1.<payload>.<signature>). Verified locally with zero network calls."
+        },
+        "eclipseSftp.publicKeyOverride": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional base64url 32-byte Ed25519 public key override for enterprise self-signed testing."
+        },
+        "eclipseSftp.uploadOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically trigger Safe Deploy upload when saving workspace files covered by the active SFTP profile."
+        },
+        "eclipseSftp.sensitivePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".env",
+            ".env.*",
+            "wp-config.php",
+            "config.php",
+            "id_rsa",
+            "id_ed25519",
+            "*.pem",
+            "*.key",
+            ".sftp-vault"
+          ],
+          "description": "File basename/glob patterns blocked by Prod Safety Lock when pushing to production hosts."
+        },
+        "eclipseSftp.snapshotRetention": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Maximum number of pre-deployment snapshots retained locally per profile."
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": ".vscode/sftp.json",
+        "url": "./schema/sftp.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs --production",
+    "compile": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package:release": "node tools/package_release.mjs",
+    "publish:stores": "node tools/publish_stores.mjs"
+  },
+  "dependencies": {
+    "ssh2": "^1.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.6",
+    "@types/ssh2": "^1.15.1",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Eclipse SFTP Safe Deploy Configuration",
+  "type": ["object", "array"],
+  "definitions": {
+    "jumpHost": {
+      "type": "object",
+      "required": ["host", "username"],
+      "properties": {
+        "host": { "type": "string", "minLength": 1 },
+        "port": { "type": "integer", "default": 22, "minimum": 1, "maximum": 65535 },
+        "username": { "type": "string", "minLength": 1 },
+        "password": { "type": "string" },
+        "privateKeyPath": { "type": "string" },
+        "passphrase": { "type": "string" },
+        "agent": { "type": "string" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["host", "username", "remotePath"],
+      "properties": {
+        "name": { "type": "string", "default": "default" },
+        "protocol": { "type": "string", "enum": ["sftp"], "default": "sftp" },
+        "host": { "type": "string", "minLength": 1 },
+        "port": { "type": "integer", "default": 22, "minimum": 1, "maximum": 65535 },
+        "username": { "type": "string", "minLength": 1 },
+        "password": { "type": "string" },
+        "privateKeyPath": { "type": "string" },
+        "passphrase": { "type": "string" },
+        "agent": { "type": "string" },
+        "remotePath": { "type": "string", "minLength": 1 },
+        "uploadOnSave": { "type": "boolean", "default": false },
+        "production": { "type": "boolean", "default": false },
+        "environment": { "type": "string", "enum": ["dev", "staging", "production"] },
+        "ignore": { "type": "array", "items": { "type": "string" } },
+        "sensitivePatterns": { "type": "array", "items": { "type": "string" } },
+        "allowedSensitiveFiles": { "type": "array", "items": { "type": "string" } },
+        "jumpHost": {
+          "oneOf": [
+            { "$ref": "#/definitions/jumpHost" },
+            { "type": "array", "items": { "$ref": "#/definitions/jumpHost" }, "minItems": 1 }
+          ]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/definitions/profile" },
+    { "type": "array", "items": { "$ref": "#/definitions/profile" }, "minItems": 1 },
+    {
+      "type": "object",
+      "required": ["profiles"],
+      "properties": {
+        "defaultProfile": { "type": "string" },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/profile" }
+        }
+      }
+    }
+  ]
+}

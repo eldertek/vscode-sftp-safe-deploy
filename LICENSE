@@ -1,0 +1,34 @@
+# Eclipse SFTP Safe Deploy Licensing (Open Core)
+
+## 1. Core SFTP Module (`src/core/`) - MIT License
+
+Copyright (c) 2018-present liximomo (X.L) (original `.vscode/sftp.json` workflow inspiration)
+Copyright (c) 2026 Andre Theo Lauret - Eclipse Technology (ANDRE LAURET EI)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the Core SFTP software (`src/core/`) and associated documentation files, to deal
+in the Core SFTP software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Core SFTP software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Core SFTP software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. Pro Safety Modules (`src/pro/`) - Eclipse Commercial License
+
+Copyright (c) 2026 Andre Theo Lauret - Eclipse Technology (SIRET 930 395 306 00010). All rights reserved.
+
+The Pro Safety Modules (`Prod Safety Lock`, Pre-Deployment Snapshots & 1-Click Rollback, SSH Jump Host / Bastion Tunneling, and AES-256-GCM Team `.sftp-vault` Encryption) are proprietary software authored 100% by Eclipse Technology.
+
+Activation requires a valid offline Ed25519 license token (`SFTP1.<payload>.<signature>`) issued by Eclipse Technology (`https://eclipse-technology.eu/espace-client/`). Verification is 100% offline with zero telemetry and zero external network calls.
